@@ -1,7 +1,7 @@
 class Cashier {
 public:
     int cnt = 0;
-    int disc;
+    double disc;
     unordered_map<int,int>m;
     int nn;
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
@@ -9,8 +9,8 @@ public:
             m[products[i]]=prices[i];
         }
         cnt = 0;
-        disc = discount;
         nn = n;
+        disc = ((100.0-discount)/100.0);
     }
     
     double getBill(vector<int> product, vector<int> amount) {
@@ -20,7 +20,7 @@ public:
             bill+=(double)m[product[i]]*amount[i];
         }
         if(cnt%nn==0){
-            bill = bill*((100.0-disc)/100.0);
+            bill = bill*disc;
         }
         return bill;
     }
