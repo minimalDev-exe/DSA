@@ -1,15 +1,25 @@
 class Solution {
 public:
     void duplicateZeros(vector<int>& arr) {
+        int zeros = 0;
         int n = arr.size();
-        vector<int>ans;
-        for(int i=0; i<arr.size(); i++){
-            if(arr[i]==0) ans.push_back(0);
-            ans.push_back(arr[i]);
+        for(int val : arr){
+            if(val==0) zeros++;
         }
-        arr = ans;
-        while(arr.size()>n){
-            arr.pop_back();
+        int i = n-1;
+        int j = n+zeros-1;
+        while(i<j){
+            if(j<n){
+                arr[j] = arr[i];
+            }
+            if(arr[i]==0){
+                j--;
+                if(j<n){
+                    arr[j]=0;
+                }
+            }
+            i--;
+            j--;
         }
     }
 };
